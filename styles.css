@@ -1,0 +1,1267 @@
+/* =============================================================================
+   ARMSTRONG STRENGTH — styles.css
+   =============================================================================
+
+   TABLE OF CONTENTS
+   ─────────────────────────────────────────────────────────────────────────────
+   1.  THEME PALETTE      ← Change colors here; entire site updates
+   2.  TYPOGRAPHY TOKENS
+   3.  SPACING & LAYOUT TOKENS
+   4.  CSS RESET / BASE
+   5.  GLOBAL TYPOGRAPHY
+   6.  UTILITY CLASSES    (buttons, labels)
+   7.  NAVIGATION
+   8.  HERO
+   9.  ABOUT
+   10. SERVICES
+   11. PROMO VIDEO
+   12. METHODOLOGY
+   13. TESTIMONIALS
+   14. CONTACT
+   15. FOOTER
+   16. SCROLL ANIMATIONS
+   17. RESPONSIVE
+   ============================================================================= */
+
+
+/* =============================================================================
+   1. THEME PALETTE
+   ─────────────────────────────────────────────────────────────────────────────
+   All site colors are derived from these root variables. Adjust here to
+   repaint the entire site. More specific overrides further down can reference
+   these tokens or hard-code a unique value with a comment explaining why.
+   ============================================================================= */
+:root {
+  /* --- Core Brand Colors (pulled from logo) --- */
+  --color-rust:       #9B3A2A;   /* Primary brand red — kettlebell body, main CTAs     */
+  --color-gold:       #C8A84B;   /* Secondary gold — rope ring, "A" letterform          */
+  --color-gold-light: #E4C97A;   /* Lighter gold — hover states, highlights             */
+  --color-dark:       #111111;   /* Near-black — site background base                   */
+  --color-dark-mid:   #1A1A1A;   /* Slightly lifted dark — card/section backgrounds     */
+  --color-dark-light: #252525;   /* Lighter dark — borders, dividers, input backgrounds */
+
+  /* --- Text Colors --- */
+  --color-text-primary:   #F0EAD6;   /* Warm off-white — primary body text              */
+  --color-text-secondary: #A89880;   /* Muted warm tan — secondary/supporting text      */
+  --color-text-muted:     #665A4A;   /* Very muted — placeholders, footnotes            */
+
+  /* --- Semantic / Derived Colors --- */
+  --color-accent:         var(--color-rust);      /* Primary action color (buttons, underlines) */
+  --color-accent-hover:   #B84530;                /* Darkened rust for hover state              */
+  --color-highlight:      var(--color-gold);      /* Decorative highlight / callout color       */
+  --color-border:         var(--color-dark-light);/* Default border color                       */
+  --color-surface:        var(--color-dark-mid);  /* Card / panel surface color                 */
+
+  /* --- Overlay / Texture --- */
+  --color-overlay:        rgba(0, 0, 0, 0.55);    /* Dark overlay on hero and video sections    */
+}
+
+
+/* =============================================================================
+   2. TYPOGRAPHY TOKENS
+   ─────────────────────────────────────────────────────────────────────────────
+   Change fonts here. Bebas Neue = display/headings. Barlow Condensed = body.
+   ============================================================================= */
+:root {
+  --font-display: 'Bebas Neue', sans-serif;       /* All major headings, nav brand name  */
+  --font-body:    'Barlow Condensed', sans-serif; /* Body text, labels, UI copy          */
+
+  /* Scale */
+  --fs-xxl:   clamp(3.5rem, 10vw, 8rem);   /* Hero headline / massive display type */
+  --fs-xl:    clamp(2.5rem, 6vw,  5rem);   /* Section headings                     */
+  --fs-lg:    clamp(1.5rem, 3vw,  2.2rem); /* Sub-headings, card titles            */
+  --fs-md:    1.15rem;                     /* Body copy                            */
+  --fs-sm:    0.95rem;                     /* Small labels, footnotes              */
+  --fs-xs:    0.8rem;                      /* Very small / metadata                */
+
+  --lh-tight:  1.1;
+  --lh-normal: 1.5;
+  --lh-loose:  1.8;
+
+  --fw-normal: 400;
+  --fw-semi:   600;
+  --fw-bold:   700;
+
+  --ls-wide:   0.15em;   /* Tracking for section labels / allcaps text */
+  --ls-tight: -0.02em;   /* Negative tracking for large display type   */
+}
+
+
+/* =============================================================================
+   3. SPACING & LAYOUT TOKENS
+   ============================================================================= */
+:root {
+  --space-xs:   0.5rem;
+  --space-sm:   1rem;
+  --space-md:   2rem;
+  --space-lg:   4rem;
+  --space-xl:   7rem;
+  --space-xxl:  12rem;
+
+  --section-padding-y: clamp(4rem, 10vw, 8rem);
+  --container-max:     1200px;
+  --container-pad:     clamp(1.5rem, 5vw, 3rem);
+
+  --radius-sm:  4px;
+  --radius-md:  8px;
+  --radius-lg:  16px;
+
+  --transition-fast:   150ms ease;
+  --transition-normal: 280ms ease;
+  --transition-slow:   500ms ease;
+
+  --shadow-card: 0 4px 24px rgba(0, 0, 0, 0.5);
+  --shadow-glow: 0 0 24px rgba(155, 58, 42, 0.35);  /* Rust glow — used sparingly */
+}
+
+
+/* =============================================================================
+   4. CSS RESET / BASE
+   ============================================================================= */
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin:     0;
+  padding:    0;
+}
+
+html {
+  scroll-behavior: smooth;
+  font-size:       16px;
+}
+
+body {
+  background-color: var(--color-dark);
+  color:            var(--color-text-primary);
+  font-family:      var(--font-body);
+  font-weight:      var(--fw-normal);
+  line-height:      var(--lh-normal);
+  overflow-x:       hidden;
+
+  /* Subtle grain texture overlay across entire site */
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='300'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.75' numOctaves='4' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='300' height='300' filter='url(%23noise)' opacity='0.04'/%3E%3C/svg%3E");
+}
+
+img {
+  max-width:   100%;
+  display:     block;
+}
+
+a {
+  color:           inherit;
+  text-decoration: none;
+}
+
+ul {
+  list-style: none;
+}
+
+button {
+  cursor:  pointer;
+  border:  none;
+  background: transparent;
+  font-family: inherit;
+}
+
+input, textarea, select {
+  font-family: inherit;
+}
+
+
+/* =============================================================================
+   5. GLOBAL TYPOGRAPHY
+   ============================================================================= */
+
+/* Display / heading font across all h1–h4 by default */
+h1, h2, h3, h4 {
+  font-family:    var(--font-display);
+  line-height:    var(--lh-tight);
+  letter-spacing: var(--ls-tight);
+  color:          var(--color-text-primary);
+}
+
+h1 { font-size: var(--fs-xxl); }
+h2 { font-size: var(--fs-xl);  }
+h3 { font-size: var(--fs-lg);  }
+h4 { font-size: var(--fs-md);  font-weight: var(--fw-bold); }
+
+p {
+  font-size:   var(--fs-md);
+  line-height: var(--lh-loose);
+  color:       var(--color-text-secondary);
+}
+
+em {
+  font-style: italic;
+  color:      var(--color-gold);   /* Italicized emphasis = gold */
+}
+
+
+/* =============================================================================
+   6. UTILITY CLASSES
+   ─────────────────────────────────────────────────────────────────────────────
+   Buttons and global labels. Referenced in many sections.
+   ============================================================================= */
+
+/* Section eyebrow label (e.g. "// About") */
+.section-label {
+  font-family:    var(--font-body);
+  font-size:      var(--fs-sm);
+  font-weight:    var(--fw-semi);
+  letter-spacing: var(--ls-wide);
+  text-transform: uppercase;
+  color:          var(--color-gold);
+  display:        block;
+  margin-bottom:  var(--space-sm);
+}
+
+/* Section heading shared style */
+.section-heading {
+  font-family:    var(--font-display);
+  font-size:      var(--fs-xl);
+  color:          var(--color-text-primary);
+  line-height:    var(--lh-tight);
+  margin-bottom:  var(--space-md);
+}
+
+/* --- Shared section wrapper --- */
+.section-inner {
+  max-width: var(--container-max);
+  margin:    0 auto;
+  padding:   0 var(--container-pad);
+}
+
+/* --- Buttons --- */
+.btn {
+  display:        inline-block;
+  font-family:    var(--font-display);
+  font-size:      1.15rem;
+  letter-spacing: var(--ls-wide);
+  padding:        0.75em 2em;
+  border-radius:  var(--radius-sm);
+  transition:     background-color var(--transition-normal),
+                  color            var(--transition-normal),
+                  box-shadow       var(--transition-normal),
+                  transform        var(--transition-fast);
+  text-transform: uppercase;
+  white-space:    nowrap;
+}
+
+.btn:hover {
+  transform: translateY(-2px);
+}
+
+/* Primary: rust fill */
+.btn-primary {
+  background-color: var(--color-accent);
+  color:            var(--color-text-primary);
+  border:           2px solid var(--color-accent);
+}
+
+.btn-primary:hover {
+  background-color: var(--color-accent-hover);
+  border-color:     var(--color-accent-hover);
+  box-shadow:       var(--shadow-glow);
+}
+
+/* Outline: transparent with rust border */
+.btn-outline {
+  background-color: transparent;
+  color:            var(--color-text-primary);
+  border:           2px solid var(--color-gold);
+}
+
+.btn-outline:hover {
+  background-color: var(--color-gold);
+  color:            var(--color-dark);
+}
+
+
+/* =============================================================================
+   7. NAVIGATION
+   ─────────────────────────────────────────────────────────────────────────────
+   Fixed top bar. JS adds .nav-scrolled on scroll for condensed look.
+   See index.js for the scroll listener.
+   ============================================================================= */
+#site-header {
+  position:   fixed;
+  top:        0;
+  left:       0;
+  width:      100%;
+  z-index:    1000;
+  transition: background-color var(--transition-normal),
+              backdrop-filter  var(--transition-normal),
+              box-shadow       var(--transition-normal);
+}
+
+/* Transparent by default; .nav-scrolled applied via JS */
+#site-header.nav-scrolled {
+  background-color: rgba(17, 17, 17, 0.93);
+  backdrop-filter:  blur(8px);
+  box-shadow:       0 2px 16px rgba(0, 0, 0, 0.6);
+  border-bottom:    1px solid var(--color-border);
+}
+
+#main-nav {
+  display:         flex;
+  align-items:     center;
+  justify-content: space-between;
+  max-width:       var(--container-max);
+  margin:          0 auto;
+  padding:         1rem var(--container-pad);
+}
+
+/* Logo group (icon + wordmark) */
+.nav-logo {
+  display:     flex;
+  align-items: center;
+  gap:         0.6rem;
+}
+
+.nav-logo-img {
+  width:  40px;
+  height: 40px;
+  object-fit: contain;
+}
+
+.nav-logo-text {
+  font-family:    var(--font-display);
+  font-size:      1.4rem;
+  letter-spacing: 0.05em;
+  color:          var(--color-text-primary);
+}
+
+/* Nav links list */
+#nav-links {
+  display:     flex;
+  align-items: center;
+  gap:         var(--space-md);
+}
+
+#nav-links a {
+  font-family:    var(--font-body);
+  font-size:      var(--fs-sm);
+  font-weight:    var(--fw-semi);
+  letter-spacing: var(--ls-wide);
+  text-transform: uppercase;
+  color:          var(--color-text-secondary);
+  transition:     color var(--transition-fast);
+  position:       relative;
+  padding-bottom: 2px;
+}
+
+#nav-links a::after {
+  content:          '';
+  position:         absolute;
+  bottom:           0;
+  left:             0;
+  width:            0;
+  height:           2px;
+  background-color: var(--color-accent);
+  transition:       width var(--transition-normal);
+}
+
+#nav-links a:hover {
+  color: var(--color-text-primary);
+}
+
+#nav-links a:hover::after {
+  width: 100%;
+}
+
+/* CTA button in nav (Train With Me) */
+.nav-cta {
+  background-color: var(--color-accent) !important;
+  color:            var(--color-text-primary) !important;
+  padding:          0.45em 1.2em;
+  border-radius:    var(--radius-sm);
+  transition:       background-color var(--transition-normal) !important;
+}
+
+.nav-cta:hover {
+  background-color: var(--color-accent-hover) !important;
+}
+
+.nav-cta::after {
+  display: none !important; /* No underline on CTA button */
+}
+
+/* Mobile hamburger button */
+#nav-toggle {
+  display:        none;
+  flex-direction: column;
+  gap:            5px;
+  padding:        4px;
+  z-index:        1100;
+}
+
+#nav-toggle span {
+  display:          block;
+  width:            24px;
+  height:           2px;
+  background-color: var(--color-text-primary);
+  transition:       transform var(--transition-normal),
+                    opacity   var(--transition-fast);
+}
+
+/* Hamburger → X animation (JS adds .open to button) */
+#nav-toggle.open span:nth-child(1) { transform: translateY(7px) rotate(45deg); }
+#nav-toggle.open span:nth-child(2) { opacity: 0; }
+#nav-toggle.open span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
+
+
+/* =============================================================================
+   8. HERO SECTION
+   ─────────────────────────────────────────────────────────────────────────────
+   Full viewport height. Background: very dark with angled gradient and texture.
+   Layered: body grain (base) → hero-bg-overlay → content.
+   ============================================================================= */
+#hero {
+  position:       relative;
+  min-height:     100vh;
+  display:        flex;
+  align-items:    center;
+  justify-content: center;
+  overflow:       hidden;
+
+  /* Dark industrial gradient background — unique to hero */
+  background:     linear-gradient(160deg, #1a0e0e 0%, #111111 50%, #0d0d0d 100%);
+}
+
+/* Dark translucent overlay on top of bg, below content */
+.hero-bg-overlay {
+  position:         absolute;
+  inset:            0;
+  background-image: radial-gradient(ellipse at 60% 40%, rgba(155, 58, 42, 0.12) 0%, transparent 60%),
+                    radial-gradient(ellipse at 20% 80%, rgba(200, 168, 75, 0.06) 0%, transparent 50%);
+  pointer-events:   none;
+}
+
+.hero-content {
+  position:   relative;
+  z-index:    2;
+  text-align: center;
+  padding:    calc(var(--space-xl) + 4rem) var(--container-pad) var(--space-xl);
+  max-width:  860px;
+  width:      100%;
+}
+
+/* Full brand logo in hero */
+.hero-logo-wrap {
+  display:         flex;
+  justify-content: center;
+  margin-bottom:   var(--space-md);
+}
+
+.hero-logo {
+  width:     min(380px, 70vw);
+  height:    auto;
+  filter:    drop-shadow(0 4px 24px rgba(155, 58, 42, 0.4));
+  animation: heroLogoFadeIn 1s ease forwards;
+}
+
+@keyframes heroLogoFadeIn {
+  from { opacity: 0; transform: scale(0.92) translateY(12px); }
+  to   { opacity: 1; transform: scale(1)    translateY(0);    }
+}
+
+/* "Real Gains, Real Strength" tagline */
+.hero-tagline {
+  font-family:    var(--font-display);
+  font-size:      clamp(1.8rem, 5vw, 3rem);
+  letter-spacing: var(--ls-wide);
+  color:          var(--color-gold);
+  text-transform: uppercase;
+  line-height:    1;
+  margin-bottom:  var(--space-sm);
+  animation:      fadeUp 0.8s 0.3s ease both;
+}
+
+/* Subheadline below tagline */
+.hero-sub {
+  font-family:  var(--font-body);
+  font-size:    var(--fs-md);
+  font-weight:  var(--fw-normal);
+  color:        var(--color-text-secondary);
+  line-height:  var(--lh-loose);
+  margin-bottom: var(--space-md);
+  animation:    fadeUp 0.8s 0.5s ease both;
+}
+
+/* Hero CTA button group */
+.hero-ctas {
+  display:     flex;
+  gap:         var(--space-sm);
+  justify-content: center;
+  flex-wrap:   wrap;
+  animation:   fadeUp 0.8s 0.7s ease both;
+}
+
+/* Diagonal bottom edge — decorative cut */
+.hero-diagonal {
+  position:   absolute;
+  bottom:     -2px;
+  left:       0;
+  width:      100%;
+  height:     80px;
+  background: var(--color-dark);
+  clip-path:  polygon(0 100%, 100% 0, 100% 100%);
+  z-index:    3;
+}
+
+
+/* =============================================================================
+   9. ABOUT SECTION
+   ─────────────────────────────────────────────────────────────────────────────
+   Two-column CSS Grid: copy left, stats right.
+   ============================================================================= */
+#about {
+  padding:          var(--section-padding-y) 0;
+  background-color: var(--color-dark);           /* Matches body, seamless */
+}
+
+/* Two-column grid layout */
+.about-grid {
+  display:               grid;
+  grid-template-columns: 1.2fr 1fr;
+  gap:                   var(--space-xl);
+  align-items:           center;
+}
+
+.about-copy .section-heading {
+  margin-bottom: var(--space-sm);
+}
+
+.about-body {
+  margin-bottom: var(--space-sm);
+  max-width:     52ch;
+}
+
+.about-copy .btn {
+  margin-top: var(--space-md);
+}
+
+/* Stat cards — 2x2 grid */
+.about-stats {
+  display:               grid;
+  grid-template-columns: 1fr 1fr;
+  gap:                   var(--space-sm);
+}
+
+.stat-card {
+  background-color: var(--color-surface);
+  border:           1px solid var(--color-border);
+  border-top:       3px solid var(--color-accent); /* Rust accent top border */
+  padding:          var(--space-md);
+  display:          flex;
+  flex-direction:   column;
+  gap:              0.25rem;
+  transition:       transform        var(--transition-normal),
+                    box-shadow       var(--transition-normal),
+                    border-top-color var(--transition-normal);
+}
+
+.stat-card:hover {
+  transform:        translateY(-4px);
+  box-shadow:       var(--shadow-card);
+  border-top-color: var(--color-gold); /* Gold on hover — unique override */
+}
+
+.stat-number {
+  font-family: var(--font-display);
+  font-size:   clamp(2.5rem, 5vw, 4rem);
+  color:       var(--color-gold);
+  line-height: 1;
+}
+
+.stat-label {
+  font-family:    var(--font-body);
+  font-size:      var(--fs-sm);
+  font-weight:    var(--fw-semi);
+  text-transform: uppercase;
+  letter-spacing: var(--ls-wide);
+  color:          var(--color-text-secondary);
+}
+
+
+/* =============================================================================
+   10. SERVICES SECTION
+   ─────────────────────────────────────────────────────────────────────────────
+   Two service cards side by side.
+   ============================================================================= */
+#services {
+  padding:          var(--section-padding-y) 0;
+  background-color: var(--color-dark-mid);  /* Lifted dark — subtle section separation */
+  border-top:       1px solid var(--color-border);
+  border-bottom:    1px solid var(--color-border);
+}
+
+#services .section-heading {
+  margin-bottom: var(--space-lg);
+}
+
+/* Two-column card grid */
+.services-grid {
+  display:               grid;
+  grid-template-columns: 1fr 1fr;
+  gap:                   var(--space-md);
+}
+
+.service-card {
+  position:         relative;
+  background-color: var(--color-dark);
+  border:           1px solid var(--color-border);
+  padding:          var(--space-lg) var(--space-md);
+  display:          flex;
+  flex-direction:   column;
+  gap:              var(--space-sm);
+  overflow:         hidden;
+  transition:       transform   var(--transition-normal),
+                    box-shadow  var(--transition-normal);
+}
+
+.service-card:hover {
+  transform:  translateY(-4px);
+  box-shadow: var(--shadow-card);
+}
+
+/* Decorative left accent bar on card */
+.service-card-accent {
+  position:         absolute;
+  top:              0;
+  left:             0;
+  width:            4px;
+  height:           100%;
+  background-color: var(--color-accent);
+  transition:       background-color var(--transition-normal);
+}
+
+.service-card:hover .service-card-accent {
+  background-color: var(--color-gold); /* Gold bar on hover */
+}
+
+/* Large decorative icon */
+.service-icon {
+  font-size:   2.5rem;
+  color:       var(--color-gold);
+  line-height: 1;
+}
+
+.service-title {
+  font-family:    var(--font-display);
+  font-size:      var(--fs-lg);
+  color:          var(--color-text-primary);
+  letter-spacing: 0.03em;
+}
+
+.service-desc {
+  font-size:   var(--fs-md);
+  color:       var(--color-text-secondary);
+  line-height: var(--lh-loose);
+  flex-grow:   1;
+}
+
+/* Feature bullet list inside service card */
+.service-features {
+  border-top:  1px solid var(--color-border);
+  padding-top: var(--space-sm);
+  display:     flex;
+  flex-direction: column;
+  gap:         0.4rem;
+}
+
+.service-features li {
+  font-size:   var(--fs-sm);
+  font-weight: var(--fw-semi);
+  color:       var(--color-text-secondary);
+  padding-left: 1.2em;
+  position:    relative;
+}
+
+.service-features li::before {
+  content:     '—';
+  position:    absolute;
+  left:        0;
+  color:       var(--color-accent);
+}
+
+.service-card .btn {
+  margin-top: var(--space-sm);
+  align-self: flex-start;
+}
+
+
+/* =============================================================================
+   11. PROMO VIDEO SECTION
+   ─────────────────────────────────────────────────────────────────────────────
+   Video drop-in zone. The actual <video> element just needs class="promo-video"
+   and the autoplay muted loop playsinline attributes — all styles live here.
+
+   To swap in a real video, replace the .promo-video-placeholder div in
+   index.html with:
+     <video class="promo-video" autoplay muted loop playsinline>
+       <source src="your-video.mp4" type="video/mp4" />
+     </video>
+   ============================================================================= */
+#promo-video {
+  padding:          var(--section-padding-y) 0;
+  background-color: var(--color-dark);
+}
+
+#promo-video .section-heading {
+  margin-bottom: var(--space-md);
+}
+
+.promo-inner {
+  display:        flex;
+  flex-direction: column;
+}
+
+/* Video wrapper — controls aspect ratio + border treatment */
+.promo-video-wrap {
+  width:        100%;
+  max-width:    900px;
+  margin:       0 auto;
+  border:       2px solid var(--color-border);
+  border-radius: var(--radius-md);
+  overflow:     hidden;
+  box-shadow:   var(--shadow-card), 0 0 40px rgba(155, 58, 42, 0.15);
+  position:     relative;
+}
+
+/* ── DROP-IN VIDEO STYLES ──────────────────────────────────────────────────── */
+/* These apply to the real <video class="promo-video"> tag when you add it.    */
+.promo-video {
+  display:    block;
+  width:      100%;
+  height:     auto;
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+
+  /* Enforce no controls, no interaction */
+  pointer-events: none;
+  user-select:    none;
+}
+/* ─────────────────────────────────────────────────────────────────────────── */
+
+/* Placeholder shown before real video is dropped in — remove when ready */
+.promo-video-placeholder {
+  background-color: var(--color-dark-mid);
+  border:           2px dashed var(--color-border);
+  border-radius:    var(--radius-md);
+  display:          flex;
+  align-items:      center;
+  justify-content:  center;
+  aspect-ratio:     16 / 9;
+}
+
+.promo-placeholder-text {
+  font-family:    var(--font-body);
+  font-size:      var(--fs-sm);
+  font-weight:    var(--fw-semi);
+  letter-spacing: var(--ls-wide);
+  text-transform: uppercase;
+  color:          var(--color-text-muted);
+}
+
+
+/* =============================================================================
+   12. METHODOLOGY SECTION
+   ─────────────────────────────────────────────────────────────────────────────
+   Full-bleed accent band. Dark rust-toned background, large blockquote.
+   Unique background color — intentional departure from surface palette.
+   ============================================================================= */
+#methodology {
+  padding:          var(--section-padding-y) 0;
+
+  /* Unique to this section — not a theme variable; intentional dark rust texture */
+  background-color: #160a09;
+  background-image: linear-gradient(135deg, rgba(155, 58, 42, 0.18) 0%, transparent 60%);
+  border-top:       1px solid rgba(155, 58, 42, 0.3);
+  border-bottom:    1px solid rgba(155, 58, 42, 0.3);
+  text-align:       center;
+}
+
+.methodology-inner {
+  max-width: 760px;
+}
+
+.methodology-quote {
+  font-family:    var(--font-display);
+  font-size:      clamp(2.2rem, 6vw, 4rem);
+  color:          var(--color-text-primary);
+  line-height:    var(--lh-tight);
+  letter-spacing: var(--ls-tight);
+  margin-bottom:  var(--space-md);
+
+  /* Subtle gold left bar — reinforces the quote feel */
+  border-left:    none; /* intentionally removed; using full-center layout */
+}
+
+.methodology-body {
+  font-size:  var(--fs-md);
+  color:      var(--color-text-secondary);
+  max-width:  60ch;
+  margin:     0 auto;
+  line-height: var(--lh-loose);
+}
+
+
+/* =============================================================================
+   13. TESTIMONIALS SECTION
+   ─────────────────────────────────────────────────────────────────────────────
+   3-column grid desktop, single column + horizontal scroll on mobile.
+   ============================================================================= */
+#testimonials {
+  padding:          var(--section-padding-y) 0;
+  background-color: var(--color-dark-mid);
+  border-top:       1px solid var(--color-border);
+}
+
+#testimonials .section-heading {
+  margin-bottom: var(--space-lg);
+}
+
+.testimonials-grid {
+  display:               grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap:                   var(--space-md);
+}
+
+.testimonial-card {
+  background-color: var(--color-dark);
+  border:           1px solid var(--color-border);
+  border-bottom:    3px solid var(--color-accent); /* Rust bottom accent */
+  padding:          var(--space-md);
+  display:          flex;
+  flex-direction:   column;
+  justify-content:  space-between;
+  gap:              var(--space-md);
+  transition:       transform  var(--transition-normal),
+                    box-shadow var(--transition-normal);
+}
+
+.testimonial-card:hover {
+  transform:  translateY(-4px);
+  box-shadow: var(--shadow-card);
+}
+
+/* Opening quote mark — decorative */
+.testimonial-card::before {
+  content:     '\201C';   /* " */
+  font-family: var(--font-display);
+  font-size:   4rem;
+  color:       var(--color-accent);
+  line-height: 1;
+  display:     block;
+  margin-bottom: -1rem;  /* Pull quote text up under it */
+}
+
+.testimonial-quote {
+  font-size:   var(--fs-md);
+  font-style:  italic;
+  color:       var(--color-text-secondary);
+  line-height: var(--lh-loose);
+  flex-grow:   1;
+}
+
+.testimonial-author {
+  display:        flex;
+  flex-direction: column;
+  gap:            0.25rem;
+  border-top:     1px solid var(--color-border);
+  padding-top:    var(--space-sm);
+}
+
+.testimonial-name {
+  font-family:    var(--font-display);
+  font-size:      1.1rem;
+  letter-spacing: 0.05em;
+  color:          var(--color-text-primary);
+}
+
+.testimonial-detail {
+  font-size:      var(--fs-xs);
+  font-weight:    var(--fw-semi);
+  letter-spacing: var(--ls-wide);
+  text-transform: uppercase;
+  color:          var(--color-gold);
+}
+
+
+/* =============================================================================
+   14. CONTACT SECTION
+   ─────────────────────────────────────────────────────────────────────────────
+   Two-column grid: info left, form right.
+   ============================================================================= */
+#contact {
+  padding:          var(--section-padding-y) 0;
+  background-color: var(--color-dark);
+  border-top:       1px solid var(--color-border);
+}
+
+/* Two-column layout */
+.contact-grid {
+  display:               grid;
+  grid-template-columns: 1fr 1.4fr;
+  gap:                   var(--space-xl);
+  align-items:           start;
+}
+
+.contact-info .section-heading {
+  margin-bottom: var(--space-sm);
+}
+
+.contact-body {
+  margin-bottom: var(--space-md);
+  max-width:     44ch;
+}
+
+/* Contact detail items (phone, email, location) */
+.contact-details {
+  display:        flex;
+  flex-direction: column;
+  gap:            var(--space-sm);
+}
+
+.contact-detail-item {
+  display:     flex;
+  flex-direction: column;
+  gap:         0.2rem;
+}
+
+.contact-detail-label {
+  font-size:      var(--fs-xs);
+  font-weight:    var(--fw-semi);
+  letter-spacing: var(--ls-wide);
+  text-transform: uppercase;
+  color:          var(--color-gold);
+}
+
+.contact-detail-value {
+  font-size:   var(--fs-md);
+  font-weight: var(--fw-semi);
+  color:       var(--color-text-primary);
+  transition:  color var(--transition-fast);
+}
+
+a.contact-detail-value:hover {
+  color: var(--color-accent);
+}
+
+/* ── FORM STYLES ─────────────────────────────────────────────────────────── */
+#contact-form {
+  display:        flex;
+  flex-direction: column;
+  gap:            var(--space-sm);
+}
+
+/* Side-by-side field rows */
+.form-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap:     var(--space-sm);
+}
+
+.form-group {
+  display:        flex;
+  flex-direction: column;
+  gap:            0.4rem;
+}
+
+/* Full-width field (textarea) */
+.form-group-full {
+  grid-column: 1 / -1;
+}
+
+label {
+  font-size:      var(--fs-xs);
+  font-weight:    var(--fw-semi);
+  letter-spacing: var(--ls-wide);
+  text-transform: uppercase;
+  color:          var(--color-text-secondary);
+}
+
+input,
+textarea,
+select {
+  background-color: var(--color-dark-light);
+  border:           1px solid var(--color-border);
+  border-radius:    var(--radius-sm);
+  color:            var(--color-text-primary);
+  font-size:        var(--fs-md);
+  padding:          0.65em 0.9em;
+  outline:          none;
+  transition:       border-color var(--transition-fast),
+                    box-shadow   var(--transition-fast);
+  width:            100%;
+  appearance:       none;
+}
+
+input::placeholder,
+textarea::placeholder {
+  color: var(--color-text-muted);
+}
+
+input:focus,
+textarea:focus,
+select:focus {
+  border-color: var(--color-accent);
+  box-shadow:   0 0 0 3px rgba(155, 58, 42, 0.2);
+}
+
+textarea {
+  resize:    vertical;
+  min-height: 120px;
+}
+
+/* Select arrow */
+select {
+  background-image:    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' stroke='%23A89880' stroke-width='2' fill='none' stroke-linecap='round'/%3E%3C/svg%3E");
+  background-repeat:   no-repeat;
+  background-position: right 0.9em center;
+  padding-right:       2.5em;
+}
+
+select option {
+  background-color: var(--color-dark-light);
+  color:            var(--color-text-primary);
+}
+
+/* Submit button — full width */
+.btn-submit {
+  width:        100%;
+  padding:      0.85em 2em;
+  font-size:    1.2rem;
+  margin-top:   var(--space-xs);
+  text-align:   center;
+}
+
+/* Form status message (JS-populated) */
+#form-status {
+  font-size:  var(--fs-sm);
+  text-align: center;
+  min-height: 1.5em;
+}
+
+#form-status.success { color: #7ec87e; }    /* Unique: success green (not in theme palette) */
+#form-status.error   { color: var(--color-accent); }  /* Error = rust red */
+
+
+/* =============================================================================
+   15. FOOTER
+   ============================================================================= */
+#site-footer {
+  background-color: var(--color-dark-mid);
+  border-top:       1px solid var(--color-border);
+  padding:          var(--space-lg) var(--container-pad);
+}
+
+.footer-inner {
+  max-width:      var(--container-max);
+  margin:         0 auto;
+  display:        flex;
+  flex-direction: column;
+  align-items:    center;
+  gap:            var(--space-sm);
+  text-align:     center;
+}
+
+.footer-logo {
+  display:     flex;
+  align-items: center;
+  gap:         0.6rem;
+}
+
+.footer-logo-img {
+  width:  36px;
+  height: 36px;
+  object-fit: contain;
+}
+
+.footer-logo-text {
+  font-family:    var(--font-display);
+  font-size:      1.4rem;
+  letter-spacing: 0.05em;
+  color:          var(--color-text-primary);
+}
+
+.footer-tagline {
+  font-size:      var(--fs-sm);
+  font-weight:    var(--fw-semi);
+  letter-spacing: var(--ls-wide);
+  text-transform: uppercase;
+  color:          var(--color-gold);
+}
+
+.footer-nav {
+  display:  flex;
+  gap:      var(--space-md);
+  flex-wrap: wrap;
+  justify-content: center;
+}
+
+.footer-nav a {
+  font-size:      var(--fs-xs);
+  font-weight:    var(--fw-semi);
+  letter-spacing: var(--ls-wide);
+  text-transform: uppercase;
+  color:          var(--color-text-muted);
+  transition:     color var(--transition-fast);
+}
+
+.footer-nav a:hover {
+  color: var(--color-text-secondary);
+}
+
+.footer-copy {
+  font-size: var(--fs-xs);
+  color:     var(--color-text-muted);
+}
+
+
+/* =============================================================================
+   16. SCROLL ANIMATIONS
+   ─────────────────────────────────────────────────────────────────────────────
+   .reveal elements start hidden and fade up when they enter the viewport.
+   JS (index.js) uses IntersectionObserver to add .visible class.
+   ============================================================================= */
+.reveal {
+  opacity:    0;
+  transform:  translateY(32px);
+  transition: opacity   0.6s ease,
+              transform 0.6s ease;
+}
+
+.reveal.visible {
+  opacity:   1;
+  transform: translateY(0);
+}
+
+/* Stagger siblings with delays */
+.reveal:nth-child(1) { transition-delay: 0.0s; }
+.reveal:nth-child(2) { transition-delay: 0.1s; }
+.reveal:nth-child(3) { transition-delay: 0.2s; }
+.reveal:nth-child(4) { transition-delay: 0.3s; }
+
+/* Keyframe used by hero elements */
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(20px); }
+  to   { opacity: 1; transform: translateY(0);    }
+}
+
+
+/* =============================================================================
+   17. RESPONSIVE
+   ─────────────────────────────────────────────────────────────────────────────
+   Breakpoints:
+   - 1024px: collapse about grid, services grid
+   - 768px:  nav collapses, testimonials stack, contact grid stacks
+   - 480px:  final mobile polish
+   ============================================================================= */
+
+/* ── 1024px ─────────────────────────────────────────────────────────────── */
+@media (max-width: 1024px) {
+  .about-grid {
+    grid-template-columns: 1fr;
+    gap: var(--space-lg);
+  }
+
+  .about-body {
+    max-width: 100%;
+  }
+
+  .about-stats {
+    grid-template-columns: repeat(4, 1fr);
+  }
+}
+
+
+/* ── 768px ──────────────────────────────────────────────────────────────── */
+@media (max-width: 768px) {
+
+  /* Navigation: show hamburger, hide links by default */
+  #nav-toggle {
+    display: flex;
+  }
+
+  #nav-links {
+    position:         fixed;
+    top:              0;
+    right:            0;
+    height:           100vh;
+    width:            min(300px, 80vw);
+    background-color: var(--color-dark-mid);
+    border-left:      1px solid var(--color-border);
+    flex-direction:   column;
+    align-items:      flex-start;
+    padding:          6rem var(--space-md) var(--space-md);
+    gap:              var(--space-md);
+    transform:        translateX(100%);
+    transition:       transform var(--transition-normal);
+    z-index:          999;
+  }
+
+  #nav-links.open {
+    transform: translateX(0);
+  }
+
+  #nav-links a {
+    font-size: var(--fs-md);
+  }
+
+  /* Services: single column */
+  .services-grid {
+    grid-template-columns: 1fr;
+  }
+
+  /* Testimonials: horizontal scroll */
+  .testimonials-grid {
+    grid-template-columns: repeat(3, min(80vw, 320px));
+    overflow-x:  auto;
+    scroll-snap-type: x mandatory;
+    padding-bottom: var(--space-sm);
+    -webkit-overflow-scrolling: touch;
+  }
+
+  .testimonial-card {
+    scroll-snap-align: start;
+  }
+
+  /* Contact: single column */
+  .contact-grid {
+    grid-template-columns: 1fr;
+    gap: var(--space-lg);
+  }
+
+  /* Form rows: stack */
+  .form-row {
+    grid-template-columns: 1fr;
+  }
+
+  /* About stats: 2x2 on tablet */
+  .about-stats {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+
+/* ── 480px ──────────────────────────────────────────────────────────────── */
+@media (max-width: 480px) {
+  .hero-ctas {
+    flex-direction: column;
+    align-items:    center;
+  }
+
+  .hero-ctas .btn {
+    width: 100%;
+    text-align: center;
+  }
+
+  .about-stats {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .footer-nav {
+    gap: var(--space-sm);
+  }
+}

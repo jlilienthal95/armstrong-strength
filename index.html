@@ -1,0 +1,399 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Armstrong Strength | Real Gains, Real Strength</title>
+  <link rel="stylesheet" href="styles.css" />
+
+  <!-- Google Fonts: Bebas Neue (display/headings) + Barlow Condensed (body/accents) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Barlow+Condensed:ital,wght@0,300;0,400;0,600;0,700;1,400&display=swap" rel="stylesheet" />
+</head>
+<body>
+
+  <!-- =====================================================================
+       NAVIGATION
+       - Fixed top bar with logo + nav links
+       - .nav-scrolled class is toggled via JS on scroll
+  ====================================================================== -->
+  <header id="site-header">
+    <nav id="main-nav">
+      <a href="#hero" class="nav-logo">
+        <!-- Simple logo (kettlebell icon) -->
+        <img src="assets/simplelogo-nobg.png" alt="Armstrong Strength logo icon" class="nav-logo-img" />
+        <span class="nav-logo-text">Armstrong Strength</span>
+      </a>
+
+      <!-- Hamburger toggle (mobile) -->
+      <button id="nav-toggle" aria-label="Toggle navigation" aria-expanded="false">
+        <span></span><span></span><span></span>
+      </button>
+
+      <ul id="nav-links">
+        <li><a href="#about">About</a></li>
+        <li><a href="#services">Services</a></li>
+        <li><a href="#promo-video">In Action</a></li>
+        <li><a href="#testimonials">Testimonials</a></li>
+        <li><a href="#contact" class="nav-cta">Train With Me</a></li>
+      </ul>
+    </nav>
+  </header>
+
+
+  <!-- =====================================================================
+       HERO SECTION
+       - Full-viewport height
+       - Large display type, tagline, dual CTA buttons
+       - Background: dark with layered noise texture overlay (CSS)
+       - Full logo centered
+  ====================================================================== -->
+  <section id="hero">
+    <div class="hero-bg-overlay"></div>
+
+    <div class="hero-content">
+      <div class="hero-logo-wrap">
+        <img src="assets/logo-nobg.png" alt="Armstrong Strength full logo" class="hero-logo" />
+      </div>
+
+      <p class="hero-tagline">Real Gains, Real Strength</p>
+
+      <p class="hero-sub">
+        Functional strength built the hard way —<br />
+        high-stress, low-rep, no shortcuts.
+      </p>
+
+      <div class="hero-ctas">
+        <a href="#services" class="btn btn-primary">See Programs</a>
+        <a href="#contact" class="btn btn-outline">Start Training</a>
+      </div>
+    </div>
+
+    <!-- Decorative diagonal bar at the bottom of the hero -->
+    <div class="hero-diagonal"></div>
+  </section>
+
+
+  <!-- =====================================================================
+       ABOUT SECTION
+       - Two-column grid: text left, stat callouts right
+       - "Strength Coach" framing — not personal trainer
+  ====================================================================== -->
+  <section id="about">
+    <div class="section-inner about-grid">
+
+      <!-- Left: copy -->
+      <div class="about-copy">
+        <p class="section-label">// About</p>
+        <h2 class="section-heading">A Strength Coach<br />Built Different</h2>
+        <p class="about-body">
+          I've spent years helping everyday athletes and serious lifters
+          unlock their true physical potential. Strip away the noise —
+          no gimmicks, no endless cardio, no fluff. Just pure, functional, gains.
+        </p>
+        <p class="about-body">
+          Rooted in high-stress, low-rep methodology, every individualized program is engineered to build raw, functional strength that carries over into
+          real life. You'll lift heavy, move well, and leave knowing you put in real work.
+        </p>
+        <a href="#contact" class="btn btn-primary">Work With Me</a>
+      </div>
+
+      <!-- Right: stat blocks -->
+      <div class="about-stats">
+        <div class="stat-card">
+          <span class="stat-number">4+</span>
+          <span class="stat-label">Years Coaching</span>
+        </div>
+        <div class="stat-card">
+          <span class="stat-number">[X]+</span>
+          <span class="stat-label">Athletes Trained</span>
+        </div>
+        <div class="stat-card">
+          <span class="stat-number">100%</span>
+          <span class="stat-label">Functional Focus</span>
+        </div>
+        <div class="stat-card">
+          <span class="stat-number">0</span>
+          <span class="stat-label">Shortcuts Taken</span>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+
+  <!-- =====================================================================
+       SERVICES SECTION
+       - Two service cards: 1-on-1 coaching + Small Group
+       - Each card has icon area, title, description, feature list, CTA
+  ====================================================================== -->
+  <section id="services">
+    <div class="section-inner">
+
+      <p class="section-label">// Programs</p>
+      <h2 class="section-heading">How We Train</h2>
+
+      <div class="services-grid">
+
+        <!-- Service 1: 1-on-1 -->
+        <div class="service-card">
+          <div class="service-card-accent"></div>
+          <div class="service-icon">&#9889;</div><!-- lightning bolt -->
+          <h3 class="service-title">1-on-1 Coaching</h3>
+          <p class="service-desc">
+            Fully individualized programming and hands-on coaching built around
+            your goals, your schedule, and your body. The most direct path to
+            serious strength gains.
+          </p>
+          <ul class="service-features">
+            <li>Custom strength programming</li>
+            <li>Weekly check-ins & form review</li>
+            <li>In-person or hybrid sessions</li>
+            <li>Ongoing program adjustment</li>
+          </ul>
+          <a href="#contact" class="btn btn-primary">Inquire Now</a>
+        </div>
+
+        <!-- Service 2: Small Group -->
+        <div class="service-card">
+          <div class="service-card-accent"></div>
+          <div class="service-icon">&#9776;</div><!-- stacked bars to suggest group -->
+          <h3 class="service-title">Small Group Training</h3>
+          <p class="service-desc">
+            Train alongside a small crew of motivated athletes. Same high-intensity,
+            low-rep methodology — with the added energy of group accountability
+            and competition.
+          </p>
+          <ul class="service-features">
+            <li>Groups of 1 – 4 athletes max</li>
+            <li>Structured strength blocks</li>
+            <li>Coach-led every session</li>
+            <li>Competitive, focused atmosphere</li>
+          </ul>
+          <a href="#contact" class="btn btn-primary">Inquire Now</a>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+
+  <!-- =====================================================================
+       PROMO VIDEO SECTION
+       - Drop-in ready: add class "promo-video" to any <video> element
+       - Autoplay, muted, loop, no controls — purely ambient/promotional
+       - Replace the placeholder div with a real <video> tag when ready:
+
+         <video class="promo-video" autoplay muted loop playsinline>
+           <source src="your-video.mp4" type="video/mp4" />
+         </video>
+  ====================================================================== -->
+  <section id="promo-video">
+    <div class="section-inner promo-inner">
+
+      <p class="section-label">// In Action</p>
+      <h2 class="section-heading">See The Work</h2>
+
+      <div class="promo-video-wrap">
+        <!--
+          ──────────────────────────────────────────────────────────────────
+          VIDEO DROP-IN ZONE
+          Replace the placeholder div below with your <video> element.
+          Keep the class "promo-video" on the video tag for all styles
+          to apply automatically.
+
+          Example:
+          <video class="promo-video" autoplay muted loop playsinline>
+            <source src="promo.mp4" type="video/mp4" />
+          </video>
+          ──────────────────────────────────────────────────────────────────
+        -->
+        <div class="promo-video promo-video-placeholder" aria-hidden="true">
+          <span class="promo-placeholder-text">[ Drop video here — see HTML comment above ]</span>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+
+  <!-- =====================================================================
+       METHODOLOGY SECTION (full-bleed accent band)
+       - Short punchy callout about the training philosophy
+       - Dark background, large quote-style text
+  ====================================================================== -->
+  <section id="methodology">
+    <div class="section-inner methodology-inner">
+      <blockquote class="methodology-quote">
+        "Heavy lifts. Low reps.<br />
+        <em>Unbreakable</em> results."
+      </blockquote>
+      <p class="methodology-body">
+        Every session at Armstrong Strength is built around compound, high-tension movements
+        that force full-body adaptation. No machines. No fluff. Just you, the bar, and the
+        discipline to show up and do the work.
+      </p>
+    </div>
+  </section>
+
+
+  <!-- =====================================================================
+       TESTIMONIALS SECTION
+       - Horizontal-scrolling card row on mobile, grid on desktop
+       - Placeholder testimonials — replace name/quote as needed
+  ====================================================================== -->
+  <section id="testimonials">
+    <div class="section-inner">
+
+      <p class="section-label">// Results</p>
+      <h2 class="section-heading">What Athletes Say</h2>
+
+      <div class="testimonials-grid">
+
+        <div class="testimonial-card">
+          <p class="testimonial-quote">
+            "Working with Armstrong Strength completely changed how I approach
+            the bar. My squat went up [X] lbs in three months and I finally
+            understand what true strength training feels like."
+          </p>
+          <div class="testimonial-author">
+            <span class="testimonial-name">— [Athlete Name]</span>
+            <span class="testimonial-detail">[Program] · [X] months</span>
+          </div>
+        </div>
+
+        <div class="testimonial-card">
+          <p class="testimonial-quote">
+            "I've trained with trainers before — this is completely different.
+            The low-rep, high-intensity approach is humbling at first, but the
+            results are undeniable."
+          </p>
+          <div class="testimonial-author">
+            <span class="testimonial-name">— [Athlete Name]</span>
+            <span class="testimonial-detail">[Program] · [X] months</span>
+          </div>
+        </div>
+
+        <div class="testimonial-card">
+          <p class="testimonial-quote">
+            "The small group sessions have the best energy I've ever experienced
+            in a gym. You push harder when the people next to you are locked in
+            just as tight."
+          </p>
+          <div class="testimonial-author">
+            <span class="testimonial-name">— [Athlete Name]</span>
+            <span class="testimonial-detail">Small Group · [X] months</span>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+
+  <!-- =====================================================================
+       CONTACT SECTION
+       - Grid: copy left, form right
+       - Phone + email listed in copy
+       - Form: name, email, phone, program interest, message
+  ====================================================================== -->
+  <section id="contact">
+    <div class="section-inner contact-grid">
+
+      <!-- Left: contact info -->
+      <div class="contact-info">
+        <p class="section-label">// Contact</p>
+        <h2 class="section-heading">Ready to<br />Get Strong?</h2>
+        <p class="contact-body">
+          Whether you're looking for dedicated 1-on-1 coaching or want to join
+          a small group session, reach out and let's talk about what you're
+          training for.
+        </p>
+
+        <div class="contact-details">
+          <div class="contact-detail-item">
+            <span class="contact-detail-label">Phone</span>
+            <a href="tel:4133618262" class="contact-detail-value">413-361-8262</a>
+          </div>
+          <div class="contact-detail-item">
+            <span class="contact-detail-label">Email</span>
+            <a href="mailto:coach@armstrongstrength.com" class="contact-detail-value">coach@armstrongstrength.com</a>
+          </div>
+          <div class="contact-detail-item">
+            <span class="contact-detail-label">Location</span>
+            <span class="contact-detail-value">[City, State] — in-person &amp; hybrid available</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Right: contact form -->
+      <div class="contact-form-wrap">
+        <form id="contact-form" novalidate>
+
+          <div class="form-row">
+            <div class="form-group">
+              <label for="form-name">Full Name</label>
+              <input type="text" id="form-name" name="name" placeholder="Your name" required />
+            </div>
+            <div class="form-group">
+              <label for="form-email">Email</label>
+              <input type="email" id="form-email" name="email" placeholder="your@email.com" required />
+            </div>
+          </div>
+
+          <div class="form-row">
+            <div class="form-group">
+              <label for="form-phone">Phone (optional)</label>
+              <input type="tel" id="form-phone" name="phone" placeholder="(555) 000-0000" />
+            </div>
+            <div class="form-group">
+              <label for="form-program">Interested In</label>
+              <select id="form-program" name="program">
+                <option value="" disabled selected>Select a program</option>
+                <option value="1on1">1-on-1 Coaching</option>
+                <option value="group">Small Group Training</option>
+                <option value="unsure">Not Sure Yet</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="form-group form-group-full">
+            <label for="form-message">Tell Me About Your Goals</label>
+            <textarea id="form-message" name="message" rows="5" placeholder="Where are you now, and where do you want to be?"></textarea>
+          </div>
+
+          <button type="submit" class="btn btn-primary btn-submit">Send It</button>
+          <p id="form-status" aria-live="polite"></p>
+
+        </form>
+      </div>
+
+    </div>
+  </section>
+
+
+  <!-- =====================================================================
+       FOOTER
+  ====================================================================== -->
+  <footer id="site-footer">
+    <div class="footer-inner">
+      <div class="footer-logo">
+        <img src="assets/simplelogo-nobg.png" alt="Armstrong Strength" class="footer-logo-img" />
+        <span class="footer-logo-text">Armstrong Strength</span>
+      </div>
+      <p class="footer-tagline">Real Gains, Real Strength</p>
+      <nav class="footer-nav" aria-label="Footer navigation">
+        <a href="#about">About</a>
+        <a href="#services">Services</a>
+        <a href="#testimonials">Testimonials</a>
+        <a href="#contact">Contact</a>
+      </nav>
+      <p class="footer-copy">&copy; 2024 Armstrong Strength. All rights reserved.</p>
+    </div>
+  </footer>
+
+
+  <script src="index.js"></script>
+</body>
+</html>
